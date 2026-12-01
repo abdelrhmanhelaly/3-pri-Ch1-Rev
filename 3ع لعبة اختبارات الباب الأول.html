@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي العلوم الشامل - الوحدة الأولى (الصف الثالث الإعدادي)</title>
+    <!-- مكتبات المؤثرات البصرية وتصدير الشهادة كصورة -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            /* النمط الداكن العصري (الافتراضي) */
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 100%);
+            --card-bg: #111827;
+            --text-main: #f9fafb;
+            --text-muted: #a5b4fc;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --option-bg: #1f2937;
+            --option-border: #374151;
+            --status-bg: #182234;
+            --shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            --header-gradient: linear-gradient(90deg, #818cf8, #38bdf8);
+        }
+
+        body.theme-vibrant {
+            /* النمط الملون */
+            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f5f3ff 50%, #ecfdf5 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #1e1b4b;
+            --text-muted: #4338ca;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --option-bg: #f8faff;
+            --option-border: #c7d2fe;
+            --status-bg: #eef2ff;
+            --shadow: 0 15px 35px rgba(79, 70, 229, 0.15);
+            --header-gradient: linear-gradient(90deg, #4f46e5, #06b6d4);
+        }
+
+        body.theme-light {
+            /* النمط الأبيض */
+            --bg-gradient: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --option-bg: #ffffff;
+            --option-border: #e2e8f0;
+            --status-bg: #f1f5f9;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --header-gradient: linear-gradient(90deg, #2563eb, #3b82f6);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 860px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .theme-switcher {
+            display: flex;
+            gap: 6px;
+            background: var(--status-bg);
+            padding: 5px;
+            border-radius: 30px;
+            border: 1px solid var(--option-border);
+        }
+
+        .theme-btn {
+            border: none;
+            background: none;
+            font-size: 0.88rem;
+            padding: 5px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .theme-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px dashed var(--option-border);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            background: var(--header-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .designer-tag {
+            background: var(--status-bg);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-block;
+            font-weight: bold;
+            border: 1px solid var(--option-border);
+        }
+
+        .name-input-box {
+            background: var(--status-bg);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--option-border);
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        .name-input-box label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        .name-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 2px solid var(--primary);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 1.05rem;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+        }
+
+        .name-input:focus {
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 16px;
+        }
+
+        .level-card {
+            background: var(--status-bg);
+            border: 2px solid var(--option-border);
+            border-radius: 18px;
+            padding: 20px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .level-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .level-badge {
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin: 0 auto 10px auto;
+        }
+
+        .level-card h3 {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .level-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .q-count-tag {
+            font-weight: bold;
+            color: #10b981;
+            font-size: 0.9rem;
+        }
+
+        .ready-box {
+            text-align: center;
+            padding: 28px 20px;
+            background: var(--status-bg);
+            border: 2px dashed var(--primary);
+            border-radius: 18px;
+        }
+
+        .ready-box h2 {
+            color: var(--text-main);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+        }
+
+        .ready-stats {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .tip-card {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid #f59e0b;
+            border-radius: 14px;
+            padding: 15px 18px;
+            margin: 0 auto 24px auto;
+            max-width: 620px;
+            text-align: right;
+        }
+
+        .tip-card strong {
+            color: #f59e0b;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .tip-card p {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 13px 32px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: scale(1.03);
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: var(--status-bg);
+            padding: 12px 16px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            border: 1px solid var(--option-border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge-player { color: #38bdf8; }
+        .badge-score { color: #10b981; }
+        .badge-lives { color: #f87171; }
+        .badge-qnum { color: #fbbf24; }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--option-border);
+            border-radius: 10px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-type-badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .question-box {
+            font-size: 1.12rem;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            color: var(--text-main);
+            background: var(--status-bg);
+            padding: 18px;
+            border-radius: 14px;
+            border-right: 5px solid var(--primary);
+            font-weight: 700;
+            white-space: pre-line;
+            direction: rtl;
+        }
+
+        /* عزل اتجاه المعادلات والأيونات والمركبات الكيميائية من اليسار لليمين */
+        .chem {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-weight: 700;
+            padding: 0 3px;
+            letter-spacing: 0.2px;
+        }
+
+        .chem sub {
+            font-size: 0.76em;
+            line-height: 0;
+            vertical-align: sub;
+        }
+
+        .chem sup {
+            font-size: 0.76em;
+            line-height: 0;
+            vertical-align: super;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background: var(--option-bg);
+            border: 2px solid var(--option-border);
+            color: var(--text-main);
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 1.02rem;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            background: var(--status-bg);
+        }
+
+        .option-letter {
+            background: var(--status-bg);
+            border: 1px solid var(--option-border);
+            color: var(--primary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background: #064e3b !important;
+            border-color: #10b981 !important;
+            color: #ecfdf5 !important;
+        }
+
+        .option-btn.wrong {
+            background: #7f1d1d !important;
+            border-color: #ef4444 !important;
+            color: #fef2f2 !important;
+            animation: shake 0.3s;
+        }
+
+        .essay-section {
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .btn-reveal {
+            background: linear-gradient(135deg, #2563eb, #0891b2);
+            color: #ffffff;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35);
+            width: 100%;
+            max-width: 340px;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-reveal:hover {
+            transform: translateY(-2px);
+        }
+
+        .explanation-box {
+            display: none;
+            background: rgba(16, 185, 129, 0.12);
+            border: 2px solid #10b981;
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            font-size: 1.05rem;
+            line-height: 2;
+            text-align: right;
+            white-space: pre-line;
+            font-weight: 600;
+        }
+
+        .actions-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            min-width: 110px;
+        }
+
+        .btn-skip { background: #78350f; color: #fde68a; }
+        .btn-skip:hover { background: #92400e; }
+        .btn-next { background: #059669; color: #ffffff; display: none; }
+        .btn-next:hover { background: #047857; }
+        .btn-end { background: #7f1d1d; color: #fecaca; }
+        .btn-end:hover { background: #991b1b; }
+
+        .end-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .score-card {
+            background: var(--status-bg);
+            border: 2px solid var(--primary);
+            border-radius: 18px;
+            padding: 26px 20px;
+            margin-bottom: 18px;
+            color: var(--text-main);
+        }
+
+        .student-cert-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #38bdf8;
+            margin: 10px 0;
+        }
+
+        .final-score {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #10b981;
+            margin: 10px 0;
+        }
+
+        .share-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-share {
+            padding: 13px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp { background: #25d366; }
+        .btn-facebook { background: #1877f2; }
+        .btn-image { background: #8b5cf6; }
+        .btn-restart { background: var(--primary); }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+
+    <div class="container">
+        <!-- شريط تغيير المظهر -->
+        <div class="top-bar">
+            <span style="font-size: 0.9rem; font-weight: bold; color: var(--text-muted);">المظهر:</span>
+            <div class="theme-switcher">
+                <button class="theme-btn" id="btn-theme-vibrant" onclick="setTheme('vibrant')">ملون</button>
+                <button class="theme-btn" id="btn-theme-light" onclick="setTheme('light')">أبيض</button>
+                <button class="theme-btn active" id="btn-theme-dark" onclick="setTheme('dark')">داكن</button>
+            </div>
+        </div>
+
+        <!-- ترويسة اللعبة -->
+        <header>
+            <h1>🧪 تحدي العلوم الشامل: الوحدة الأولى (الصف الثالث الإعدادي)</h1>
+            <div class="designer-tag">
+                إعداد أستاذ / عبد الرحمن عبد الله (01021779644) - نماذج الاختبارات التفاعلية
+            </div>
+        </header>
+
+        <!-- 1. شاشة البداية (إدخال الاسم واختيار المستوى) -->
+        <div id="start-screen">
+            <div class="name-input-box">
+                <label for="player-name-input">✍️ اكتب اسمك يا بطل لتسجيله في شهادة التقدير:</label>
+                <input type="text" id="player-name-input" class="name-input" placeholder="اكتب اسمك هنا...">
+            </div>
+
+            <div class="levels-grid">
+                <div class="level-card" onclick="prepareLevel(0)">
+                    <div>
+                        <span class="level-badge">المستوى الأول</span>
+                        <h3>نموذج اختبار ( 1 )</h3>
+                        <p>يشمل جميع أسئلة النموذج الأول (أكمل، مصطلح علمي، صوب، علل، معادلات، وأسئلة تطبيقية).</p>
+                    </div>
+                    <div class="q-count-tag">📝 17 سؤالاً (مقالي تفاعلي)</div>
+                </div>
+
+                <div class="level-card" onclick="prepareLevel(1)">
+                    <div>
+                        <span class="level-badge" style="background: #f59e0b;">المستوى الثاني</span>
+                        <h3>نموذج اختبار ( 2 )</h3>
+                        <p>يشمل أسئلة الاختيار من متعدد (4 أسئلة) وجميع الأسئلة المقالية (ما المقصود، صح أم خطأ، ماذا يحدث، استخرج، مسألة ومقارنة).</p>
+                    </div>
+                    <div class="q-count-tag">📝 17 سؤالاً (4 اختياري + 13 مقالي)</div>
+                </div>
+
+                <div class="level-card" onclick="prepareLevel(2)">
+                    <div>
+                        <span class="level-badge" style="background: #10b981;">المستوى الثالث</span>
+                        <h3>نموذج اختبار ( 3 )</h3>
+                        <p>يشمل جميع أسئلة النموذج الثالث (أكمل، مصطلح علمي، صوب، علل، التمييز بالمعادلات، والدور التكنولوجي).</p>
+                    </div>
+                    <div class="q-count-tag">📝 16 سؤالاً (مقالي تفاعلي)</div>
+                </div>
+
+                <div class="level-card" onclick="prepareLevel(3)">
+                    <div>
+                        <span class="level-badge" style="background: #8b5cf6;">المستوى الرابع</span>
+                        <h3>نموذج اختبار ( 4 )</h3>
+                        <p>يشمل أسئلة الاختيار من متعدد (4 أسئلة) وجميع الأسئلة المقالية (احتياطات الأمن والسلامة، أكمل المعادلات، علل، قارن، وأجب).</p>
+                    </div>
+                    <div class="q-count-tag">📝 16 سؤالاً (4 اختياري + 12 مقالي)</div>
+                </div>
+
+                <div class="level-card" onclick="prepareLevel(4)">
+                    <div>
+                        <span class="level-badge" style="background: #ec4899;">المستوى الخامس</span>
+                        <h3>نموذج اختبار ( 5 )</h3>
+                        <p>يشمل جميع أسئلة النموذج الخامس (مفهوم علمي، وظيفة وأهمية، حدد نوع التفاعل، علل، الأكسدة والاختزال، وتطبيق حياتي ووقاية).</p>
+                    </div>
+                    <div class="q-count-tag">📝 17 سؤالاً (مقالي تفاعلي)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. شاشة الاستعداد -->
+        <div id="ready-screen" class="hidden">
+            <div class="ready-box">
+                <h2 id="ready-greeting">أهلاً بك يا بطل!</h2>
+                <h3 id="ready-level-title" style="color: var(--primary); margin-bottom: 10px;">المستوى الأول</h3>
+                <p class="ready-stats" id="ready-level-info"></p>
+
+                <div class="tip-card">
+                    <strong>💡 نصيحة علمية قبل البدء:</strong>
+                    <p id="chemistry-tip-text"></p>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn-primary" onclick="startActualQuiz()">▶️ بدء التحدي الآن</button>
+                    <button class="btn-action" style="background: var(--option-bg); color: var(--text-main); border: 1px solid var(--option-border); max-width: 160px;" onclick="goHome()">🔙 تغيير النموذج</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. شاشة اللعب -->
+        <div id="quiz-screen" class="hidden">
+            <div class="status-bar">
+                <span class="badge-player">👤 <span id="display-player-name">الطالب</span></span>
+                <span class="badge-qnum">📌 السؤال: <span id="q-counter">1/10</span></span>
+                <span class="badge-score">🏆 النقاط: <span id="score-val">0</span></span>
+                <span class="badge-lives">❤️ القلوب: <span id="lives-val">5/5</span></span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div>
+                <span class="question-type-badge" id="question-type-badge">اختر الإجابة الصحيحة</span>
+            </div>
+
+            <div class="question-box" id="question-text">جارٍ تحميل السؤال...</div>
+
+            <!-- منطقة الاختيارات -->
+            <div class="options-grid" id="options-container"></div>
+
+            <!-- منطقة زر إظهار الإجابة (للأسئلة المقالية) -->
+            <div class="essay-section hidden" id="essay-container">
+                <button class="btn-reveal" id="btn-reveal-answer" onclick="revealEssayAnswer()">👁️ إظهار الإجابة النموذجية</button>
+            </div>
+
+            <!-- صندوق عرض الإجابة النموذجية -->
+            <div class="explanation-box" id="explanation-box"></div>
+
+            <div class="actions-bar">
+                <button class="btn-action btn-skip" id="btn-skip" onclick="skipQuestion()">⏩ تخطي السؤال</button>
+                <button class="btn-action btn-next" id="btn-next" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+                <button class="btn-action btn-end" onclick="endGame('manual')">🛑 إنهاء الاختبار</button>
+            </div>
+        </div>
+
+        <!-- 4. شاشة النتيجة وشهادة التقدير -->
+        <div id="end-screen" class="end-screen">
+            <div class="score-card" id="export-card">
+                <h2>🎓 شهادة تقدير وإنجاز</h2>
+                <p style="color: var(--text-muted); margin-top: 4px;" id="cert-level-title"></p>
+                <div class="student-cert-name" id="cert-student-name"></div>
+                <div class="final-score" id="final-score-val">0 نقطة</div>
+                <p id="evaluation-text" style="font-weight: bold; font-size: 1.1rem; line-height: 1.6;"></p>
+                <div style="margin-top: 16px; border-top: 1px dashed var(--option-border); padding-top: 10px; font-size: 0.88rem; color: var(--text-muted);">
+                    مادة العلوم (الكيمياء) - الصف الثالث الإعدادي | أستاذ / عبد الرحمن عبد الله
+                </div>
+            </div>
+
+            <div class="share-buttons">
+                <button class="btn-share btn-image" onclick="downloadResultImage()">📸 تحميل الشهادة كصورة للستوري</button>
+                <button class="btn-share btn-whatsapp" onclick="shareWhatsApp()">💬 إرسال النتيجة عبر واتساب</button>
+                <button class="btn-share btn-facebook" onclick="shareFacebook()">🌐 نسخ النتيجة للنشر على فيسبوك</button>
+                <button class="btn-share btn-restart" onclick="goHome()">🔄 العودة لاختيار نموذج آخر</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة لتنسيق المعادلات والمركبات والأيونات وعزل اتجاهها من اليسار لليمين (LTR) بدقة تامة
+        function formatChem(text) {
+            return text.replace(/\{\{(.*?)\}\}/g, function(_, expr) {
+                let formatted = expr
+                    // تنسيق حالات المادة الفيزيائية (s), (l), (g), (aq), (v)
+                    .replace(/\((s|l|g|aq|v)\)/g, '<sub>($1)</sub>')
+                    // تنسيق الشحنات والأيونات مثل Cu^2+ أو O^2- أو Na^+ أو e^-
+                    .replace(/\^([0-9]*[+-])/g, '<sup>$1</sup>')
+                    // تنسيق الأرقام السفلية في الصيغ الكيميائية مثل H_2O أو SO_4
+                    .replace(/_([0-9x]+)/g, '<sub>$1</sub>');
+                return `<span class="chem" dir="ltr">${formatted}</span>`;
+            });
+        }
+
+        // المؤثرات الصوتية
+        let audioCtx;
+        function getAudioContext() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                if (type === 'correct') {
+                    [659.25, 880].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.12);
+                        gain.gain.setValueAtTime(0, now + i * 0.12);
+                        gain.gain.linearRampToValueAtTime(0.18, now + i * 0.12 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now + i * 0.12); osc.stop(now + i * 0.12 + 0.35);
+                    });
+                } else if (type === 'wrong') {
+                    [160, 120].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.15);
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.15);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.15 + 0.14);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.15); osc.stop(now + idx * 0.15 + 0.14);
+                    });
+                } else if (type === 'win') {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        gain.gain.setValueAtTime(0, now + idx * 0.1);
+                        gain.gain.linearRampToValueAtTime(0.15, now + idx * 0.1 + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.45);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.1); osc.stop(now + idx * 0.1 + 0.45);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // قاعدة بيانات المستويات الخمسة (نماذج اختبارات الوحدة الأولى - الصف الثالث الإعدادي)
+        // ملحوظة: أي صيغة أو أيون أو معادلة محاطة بـ {{ ... }} تُعرض من اليسار لليمين بدقة كيميائية كاملة
+        const levelsData = [
+            {
+                title: "المستوى الأول: نموذج اختبار ( 1 )",
+                tips: [
+                    "في الأسئلة المقالية: فكّر في الإجابة أولاً ثم اضغط على زر (إظهار الإجابة النموذجية) لمطابقة إجابتك.",
+                    "تذكر: الأكسدة عملية فقد إلكترونات (عامل مختزل)، والاختزال عملية اكتساب إلكترونات (عامل مؤكسد).",
+                    "احرص دائماً على كتابة شروط التفاعل والحالة الفيزيائية في المعادلات الكيميائية الموزونة."
+                ],
+                questions: [
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - أكمل العبارات الآتية",
+                        q: "1. يتلون دليل اليونيفرسال في الوسط القلوي القوي باللون ........... بينما يتلون في الوسط المتعادل باللون ...........",
+                        answer: "1 - البنفسجي / الأخضر"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - أكمل العبارات الآتية",
+                        q: "2. عند احتكاك رأس عود الثقاب بسطح العلبة، يتحول الفوسفور الأحمر إلى الفوسفور ........... الذي يشتعل تلقائياً مسبباً انحلال مادة ...........",
+                        answer: "2- الأبيض / كلورات البوتاسيوم {{KClO_3}}"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - أكمل العبارات الآتية",
+                        q: "3. يرتبط غاز ........... بهيموجلوبين الدم بمعدل أسرع من ارتباط غاز الأكسجين {{O_2}} به، مما يقلل نسبة الأكسجين المحمول بالدم.",
+                        answer: "3- أول أكسيد الكربون {{CO}}"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - أكمل العبارات الآتية",
+                        q: "4. تزداد سرعة تصاعد فقاعات غاز الهيدروجين عند تفاعل حمض الهيدروكلوريك المخفف مع الفلزات بالترتيب:\n{{Fe < ....... < Mg}}",
+                        answer: "4- {{Zn}}"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - اكتب المفهوم العلمي",
+                        q: "1. عملية كيميائية تفقد فيها الذرة أو الأيون إلكتروناً أو أكثر، وتؤدي إلى زيادة الشحنة الموجبة أو نقص الشحنة السالبة.",
+                        answer: "1- عملية الأكسدة (المفهوم الإلكتروني)"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - اكتب المفهوم العلمي",
+                        q: "2. أقل درجة حرارة يجب أن تصل إليها المادة لتبدأ في الاشتعال وتستمر في الاحتراق تلقائياً.",
+                        answer: "2- درجة الاشتعال."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - اكتب المفهوم العلمي",
+                        q: "3. مركب عضوي طبيعي قلوي التأثير يوجد في أوراق نبات التبغ، ويتكون من عناصر الكربون والهيدروجين والنيتروجين.",
+                        answer: "3- النيكوتين."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - صوب ما تحته خط",
+                        q: "1. عند انحلال أكسيد الزئبق الأحمر بالحرارة، يتكون (راسب أسود) ويتصاعد غاز الأكسجين.",
+                        answer: "1 - سائل فضي."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - صوب ما تحته خط",
+                        q: "2. ينتج عن الاحتراق غير التام للهيدروكربونات مسحوق أسود من الكربون يسمى (القطران).",
+                        answer: "2- السناج"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - صوب ما تحته خط",
+                        q: "3. تتفاعل الفلزات مثل (النحاس والفضة) مع الأحماض المخففة ويتصاعد غاز الهيدروجين.",
+                        answer: "3- الماغنسيوم والخارصين والحديد (أو القصدير والرصاص)."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "1. يبدو الألومنيوم {{Al}} ظاهرياً وكأنه لا يتفاعل فوراً مع حمض الهيدروكلوريك المخفف رغم أنه يسبق الخارصين {{Zn}} في المتسلسلة.",
+                        answer: "1- لتكون طبقة من أكسيد الألومنيوم {{Al_2O_3}} على سطحه تعمل كعازل يمنع وصول الحمض للمعدن في البداية، ومع مرور الوقت تتآكل الطبقة ليبدأ التفاعل بنشاط."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "2. يفضل استخدام الغاز الطبيعي كوقود في السيارات ومحطات الكهرباء بدلاً من الفحم الحجري.",
+                        answer: "2- لأن احتراقه أقل تلويثاً للبيئة لانخفاض انبعاثات {{CO_2}} وأكاسيد الكبريت ودقائق الكربون مقارنة بالفحم الحجري."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "3. المدخن السلبي يكون عرضة للإصابة بنفس أمراض القلب والجهاز التنفسي التي تصيب المدخنين.",
+                        answer: "3- لأنه يتعرض لتركيزات مرتفعة من الغازات السامة والمسرطنة لعدم مرورها خلال فلتر السيجارة."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (أ) - اكتب المعادلات الموزونة",
+                        q: "1. تفاعل محلول كلوريد الصوديوم مع محلول نترات الفضة (موضحاً شروط التفاعل والحالة الفيزيائية).",
+                        answer: "1- {{NaCl(aq) + AgNO_3(aq) → NaNO_3(aq) + AgCl(s)↓}} (راسب أبيض يتحول للبنفسجي في الضوء)."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (أ) - اكتب المعادلات الموزونة",
+                        q: "2. الاحتراق التام لغاز الميثان {{CH_4}} في وفرة من غاز الأكسجين (موضحاً شروط التفاعل والحالة الفيزيائية).",
+                        answer: "2- {{CH_4(g) + 2O_2(g) —(Δ)→ CO_2(g) + 2H_2O(v) + heat}}"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (ب) - أجب عن الأسئلة الآتية",
+                        q: "1. في التفاعل التالي:\n{{Zn(s) + Cu^2+(aq) → Zn^2+(aq) + Cu(s)}}\nحدد كلاً من: (العامل المؤكسد - العامل المختزل)، واكتب نصف تفاعل الأكسدة.",
+                        answer: "1- العامل المؤكسد: أيونات النحاس {{Cu^2+}} | العامل المختزل: ذرات الخارصين {{Zn}} | نصف الأكسدة: {{Zn(s) → Zn^2+(aq) + 2e^-}}."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (ب) - أجب عن الأسئلة الآتية",
+                        q: "2. قارن بين الشريان الرئوي والوريد الرئوي من حيث: (نوع الدم الذي يحمله كل منهما - اتجاه سريان الدم).",
+                        answer: "2 - الشريان الرئوي: يحمل دماً فقيراً بالأكسجين (غني بـ {{CO_2}}) من القلب إلى الرئتين | الوريد الرئوي: يحمل دماً غنياً بالأكسجين {{O_2}} من الرئتين إلى القلب."
+                    }
+                ]
+            },
+            {
+                title: "المستوى الثاني: نموذج اختبار ( 2 )",
+                tips: [
+                    "الاختزال هو عملية اكتساب إلكترونات، لذا ابحث في الاختيارات عن المعادلة التي توجد فيها الإلكترونات في المتفاعلات.",
+                    "يتحول لون كلوريد الكوبلت اللامائي من الأزرق الباهت إلى الوردي عند امتصاصه للماء.",
+                    "الأكاسيد الفلزية قاعدية تزرق صبغة دوار الشمس، بينما الأكاسيد اللافلزية حامضية تحمر صبغة دوار الشمس."
+                ],
+                questions: [
+                    {
+                        type: "mcq",
+                        category: "السؤال الأول (أ) - اختر الإجابة الصحيحة",
+                        q: "1. أي التحولات الآتية يمثل عملية اختزال ؟",
+                        options: [
+                            "{{Na → Na^+ + e^-}}",
+                            "{{Fe^2+ → Fe^3+ + e^-}}",
+                            "{{Cu^2+ + e^- → Cu^+}}",
+                            "{{O^2- → O^- + e^-}}"
+                        ],
+                        ans: 2
+                    },
+                    {
+                        type: "mcq",
+                        category: "السؤال الأول (أ) - اختر الإجابة الصحيحة",
+                        q: "2. عند إضافة شريط كلوريد الكوبلت اللامائي {{CoCl_2}} إلى قطرات الماء المتكثفة من احتراق الميثان، يتغير لونه من الأزرق الباهت إلى اللون ...........",
+                        options: [
+                            "الأخضر",
+                            "الوردي",
+                            "البنفسجي",
+                            "الأصفر"
+                        ],
+                        ans: 1
+                    },
+                    {
+                        type: "mcq",
+                        category: "السؤال الأول (أ) - اختر الإجابة الصحيحة",
+                        q: "3. من أمثلة العناصر المشعة التي توجد بكميات محدودة في أوراق التبغ وتسبب تلف {{DNA}} عنصر ...........",
+                        options: [
+                            "الكادميوم",
+                            "الرصاص",
+                            "البولونيوم - 210",
+                            "الزرنيخ"
+                        ],
+                        ans: 2
+                    },
+                    {
+                        type: "mcq",
+                        category: "السؤال الأول (أ) - اختر الإجابة الصحيحة",
+                        q: "4. تضاف مادة ........... إلى الماء العسر في محطات المعالجة لترسيب أملاح الكالسيوم والماغنسيوم.",
+                        options: [
+                            "بيكربونات الصوديوم",
+                            "كربونات الصوديوم",
+                            "كلوريد الصوديوم",
+                            "نترات الفضة"
+                        ],
+                        ans: 1
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - ما المقصود بكل من",
+                        q: "1. متسلسلة النشاط الكيميائي.",
+                        answer: "1- ترتيب العناصر الفلزية ترتيباً تنازلياً حسب درجة نشاطها الكيميائي."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - ما المقصود بكل من",
+                        q: "2. مثلث الاحتراق (مثلث النار).",
+                        answer: "2- مثلث يمثل العناصر الثلاثة الأساسية اللازمة لحدوث واستمرار الاشتعال وهي: الوقود، والأكسجين، وطاقة حرارية."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - ما المقصود بكل من",
+                        q: "3. مرض النفاخ الرئوي.",
+                        answer: "3- مرض يصيب الرئتين نتيجة تمزق الجدر الداخلية للحويصلات الهوائية مما يؤدي لترهلها ونقص مساحة سطح تبادل الغازات."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - ضع علامة (√) أو (×) مع التصويب",
+                        q: "1. يحترق سلك النحاس في الهواء مكوناً شرراً واضحاً وينتج أكسيد الحديد المغناطيسي. (   )",
+                        answer: "1 - (×) الصوف الفولاذي (الحديد)"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - ضع علامة (√) أو (×) مع التصويب",
+                        q: "2. يتلون لهب موقد بنزن باللون الأصفر عند غلق صمام الهواء جزئياً نتيجة حدوث احتراق غير تام. (   )",
+                        answer: "2- (√)"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - ضع علامة (√) أو (×) مع التصويب",
+                        q: "3. يعد التدخين الإلكتروني أقل ضرراً من التدخين التقليدي لعدم احتوائه على النيكوتين. (   )",
+                        answer: "3- (×) يسبب أضراراً بالغة لارتفاع نسبة النيكوتين به."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - ماذا يحدث في الحالات الآتية",
+                        q: "1. وضع قطعة صغيرة من الصوديوم في حوض به ماء بارد (مع كتابة المعادلة الرمزية الموزونة).",
+                        answer: "1- يطفو ويتفاعل فوراً وبشدة مع الماء البارد ويتصاعد غاز الهيدروجين الذي يشتعل بلهب أصفر برتقالي :\n{{2Na(s) + 2H_2O(l) → 2NaOH(aq) + H_2(g) + heat}}"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - ماذا يحدث في الحالات الآتية",
+                        q: "2. إمرار غاز ثاني أكسيد الكربون {{CO_2}} في ماء الجير الرائق لفترة قصيرة.",
+                        answer: "2 - يتعكر ماء الجير الرائق لتكون كربونات الكالسيوم غير الذائبة."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - ماذا يحدث في الحالات الآتية",
+                        q: "3. استمرار ترسب مادة القطران على الجدر الداخلية للحويصلات الهوائية للمدخن.",
+                        answer: "3- تفقد الرئتان مرونتهما وتتمزق جدر الحويصلات الهوائية وتقل مساحة سطح تبادل الغازات ويصاب الشخص بمرض النفاخ الرئوي."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (أ) - استخرج الكلمة غير المناسبة واكتب ما يربط الباقي",
+                        q: "1. البوتاسيوم {{K}} / الصوديوم {{Na}} / الماغنسيوم {{Mg}} / الكالسيوم {{Ca}}.",
+                        answer: "1 - الماغنسيوم {{Mg}} - الباقي فلزات تتفاعل مع الماء البارد والأحماض المخففة."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (أ) - استخرج الكلمة غير المناسبة واكتب ما يربط الباقي",
+                        q: "2. {{NO_2}} / {{NH_3}} / {{HCN}} / {{CO}} (من حيث التصنيف الكيميائي لغازات دخان التبغ).",
+                        answer: "2 - {{NH_3}} و {{NO_2}} (غازات مهيجة للجهاز التنفسي) بينما {{CO}} و {{HCN}} (غازات سامة)."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (ب) - مسألة تطبيقية وسؤال مقارن",
+                        q: "1. احسب عدد جزيئات غاز الأكسجين {{O_2}} اللازمة لحرق 2 جزيء من غاز الميثان {{CH_4}} احتراقاً غير تام لإنتاج غاز أول أكسيد الكربون السام وبخار الماء، مع كتابة المعادلة الموزونة.",
+                        answer: "1- من المعادلة {{2CH_4(g) + 3O_2(g) → 2CO(g) + 4H_2O(v) + heat}} إذن عدد جزيئات الأكسجين = 3 جزيئات."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (ب) - مسألة تطبيقية وسؤال مقارن",
+                        q: "2. قارن بين احتراق شريط الماغنسيوم واحتراق الفحم (الكربون) في الأكسجين من حيث : (نوع الأكسيد الناتج - أثر محلول الأكسيد في الماء على صبغة دوار الشمس).",
+                        answer: "2 - الماغنسيوم: يعطي أكسيداً قاعدياً {{MgO}} يذوب مكوناً قلوياً {{Mg(OH)_2}} يزرق دوار الشمس. | الفحم: يعطي أكسيداً حامضياً {{CO_2}} يذوب مكوناً حمضاً {{H_2CO_3}} يحمر دوار الشمس."
+                    }
+                ]
+            },
+            {
+                title: "المستوى الثالث: نموذج اختبار ( 3 )",
+                tips: [
+                    "الفلز الأكثر نشاطاً يحل محل الفلز الأقل نشاطاً في محاليل أملاحه، لذا لا تحفظ محاليل أملاح الفضة في أواني الألومنيوم.",
+                    "غاز الهيدروجين يشتعل بفرقعة عند تقريب شظية مشتعلة، بينما غاز ثاني أكسيد الكربون يعكر ماء الجير الرائق.",
+                    "تذكر قانون بقاء المادة: مجموع كتل المتفاعلات يساوي مجموع كتل النواتج."
+                ],
+                questions: [
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - أكمل العبارات الآتية",
+                        q: "1. تفقد الأواني الفضية بريقها لتكون طبقة سوداء من ........... وتنظف بوضعها في ماء مغلي مضاف إليه ........... في وعاء مبطن بالألومنيوم.",
+                        answer: "1 - كبريتيد الفضة / ملح بيكربونات الصوديوم."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - أكمل العبارات الآتية",
+                        q: "2. من الغازات الحامضية المسببة للأمطار الحمضية غاز ثاني أكسيد الكبريت {{SO_2}} الذي يذوب في الماء مكوناً حمض ...........",
+                        answer: "2- الكبريتوز {{H_2SO_3}}"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - أكمل العبارات الآتية",
+                        q: "3. تمر العناصر المعدنية والمشعة أثناء التدخين بأربع مراحل هي: التطاير، ثم الاستنشاق، ثم ........... وأخيراً مرحلة ...........",
+                        answer: "3 - التراكم الإشعاعي / الرماد."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - أكمل العبارات الآتية",
+                        q: "4. يجب تنظيف ساق الخارصين {{Zn}} بالصنفرة قبل غمرها في محلول كبريتات النحاس {{CuSO_4}} لإزالة طبقة ........... العازلة.",
+                        answer: "4 - الأكسيد."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - اكتب المصطلح العلمي",
+                        q: "1. تفاعلات يتم فيها تبادل كاتيونات وأنيونات مركبين أيونيين يوجدان غالباً في صورة محاليل مائية لتكوين مركبين جديدين.",
+                        answer: "1- تفاعلات الإحلال المزدوج"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - اكتب المصطلح العلمي",
+                        q: "2. دخان كثيف يتشكل في الهواء نتيجة تصاعد كميات كبيرة من الغازات الضارة وجسيمات السناج بسبب حرق قش الأرز.",
+                        answer: "2- السحابة السوداء"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - اكتب المصطلح العلمي",
+                        q: "3. استنشاق الأشخاص غير المدخنين للدخان الذي ينفثه المدخن أو المتصاعد من طرف السيجارة المشتعلة.",
+                        answer: "3 - التدخين السلبي."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - صوب ما تحته خط",
+                        q: "1. في التفاعل:\n{{H_2(g) + CuO(s) → H_2O(l) + Cu(s)}}\nيعتبر الهيدروجين {{H_2}} (عاملاً مؤكسداً).",
+                        answer: "1 - عاملاً مختزلاً."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - صوب ما تحته خط",
+                        q: "2. يتميز نبات التبغ بسيقان (متسلقة رفيعة) وأوراق خضراء كبيرة وأزهار أنبوبية الشكل.",
+                        answer: "2- مستقيمة سميكة."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - صوب ما تحته خط",
+                        q: "3. يتكون غاز (البوتاجاز) بشكل أساسي من غاز الميثان.",
+                        answer: "3 - الغاز الطبيعي (أو البروبان والبيوتان للبوتاجاز)."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "1. عدم حفظ محلول نترات الفضة {{AgNO_3}} في أوان من الألومنيوم {{Al}}.",
+                        answer: "1 - لأن الألومنيوم يسبق الفضة في المتسلسلة فيحل محله في المحلول مما يؤدي لتآكل أواني الألومنيوم وتلفها."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "2. لا يتغير مجموع كتل المواد الداخلة في تفاعلات الاحتراق عن مجموع كتل المواد الناتجة منها رغم تغير تركيبها.",
+                        answer: "2- تحقيقاً لقانون بقاء المادة، حيث تكون الكتلة الكلية للنواتج مساوية للكتلة الكلية للمتفاعلات."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "3. وجود ملايين الحويصلات الهوائية رقيقة الجدر المحاطة بشبكة كثيفة من الأوعية الدموية في الرئتين.",
+                        answer: "3- لتوفير مساحة سطح كبيرة تسمح بتبادل غازي الأكسجين {{O_2}} وثاني أكسيد الكربون {{CO_2}} بين الرئتين والدم."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (أ) - وضح بالمعادلات الرمزية الموزونة",
+                        q: "كيف يمكنك التمييز عملياً بين: إضافة حمض الهيدروكلوريك المخفف إلى كل من (1) فلز الخارصين، و(2) ملح كربونات الصوديوم، مع ذكر اسم الغاز المتصاعد وطريقة الكشف عنه في كل حالة.",
+                        answer: "1- مع الخارصين: {{Zn(s) + 2HCl(aq) → ZnCl_2(aq) + H_2(g)↑}} (يتصاعد غاز الهيدروجين الذي يشتعل بفرقعة عند تقريب شظية مشتعلة).\n2- مع كربونات الصوديوم: {{Na_2CO_3(s) + 2HCl(aq) → 2NaCl(aq) + H_2O(l) + CO_2(g)↑}} (يتصاعد غاز ثاني أكسيد الكربون الذي يعكر ماء الجير الرائق)."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (ب) - اذكر الدور التكنولوجي وفكرة العمل",
+                        q: "1. المحول الحفزي (علبة البيئة) في السيارات الحديثة.",
+                        answer: "1 - المحول الحفزي: يحد من التلوث بوجود عوامل حفازة تسرع تفاعلات الأكسدة والاختزال لتحويل غاز {{CO}} السام إلى {{CO_2}}، وأكاسيد النيتروجين {{NO_x}} إلى غاز النيتروجين {{N_2}} الآمن."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (ب) - اذكر الدور التكنولوجي وفكرة العمل",
+                        q: "2. أجهزة غسل الغازات الحمضية في مداخن المصانع.",
+                        answer: "2- أجهزة غسل الغازات: تمرير الغازات الحمضية (مثل {{SO_2}}) عبر رذاذ محاليل قلوية فتحدث تفاعلات تعادل وتترسب كأملاح آمنة مما يمنع الأمطار الحمضية."
+                    }
+                ]
+            },
+            {
+                title: "المستوى الرابع: نموذج اختبار ( 4 )",
+                tips: [
+                    "الحديد يسبق النحاس في متسلسلة النشاط الكيميائي، فيحل محله ويترسب النحاس الأحمر.",
+                    "غاز ثاني أكسيد النيتروجين (NO₂) لونه بني محمر وذو رائحة نفاذة وخانقة.",
+                    "كلما انخفضت درجة اشتعال المادة، زادت قابليتها وسرعتها للاشتعال."
+                ],
+                questions: [
+                    {
+                        type: "mcq",
+                        category: "السؤال الأول (أ) - اختر الإجابة الصحيحة",
+                        q: "1. التفاعل:\n{{2NO(g) + O_2(g) → 2NO_2(g)}}\nيمثل تفاعل:",
+                        options: [
+                            "انحلال حراري",
+                            "اتحاد مباشر",
+                            "إحلال بسيط",
+                            "إحلال مزدوج"
+                        ],
+                        ans: 1
+                    },
+                    {
+                        type: "mcq",
+                        category: "السؤال الأول (أ) - اختر الإجابة الصحيحة",
+                        q: "2. عند غمر ساق من الحديد في محلول كبريتات النحاس الزرقاء، يتكون راسب لونه ...........",
+                        options: [
+                            "أبيض",
+                            "أسود",
+                            "أحمر",
+                            "فضي"
+                        ],
+                        ans: 2
+                    },
+                    {
+                        type: "mcq",
+                        category: "السؤال الأول (أ) - اختر الإجابة الصحيحة",
+                        q: "3. أي الغازات الآتية لونه بني محمر وذو رائحة نفاذة وخانقة ؟",
+                        options: [
+                            "{{NO}}",
+                            "{{NO_2}}",
+                            "{{CO}}",
+                            "{{SO_2}}"
+                        ],
+                        ans: 1
+                    },
+                    {
+                        type: "mcq",
+                        category: "السؤال الأول (أ) - اختر الإجابة الصحيحة",
+                        q: "4. ينتج سائل القطران الداكن اللزج في السجائر من احتراق ........... الموجودة في أوراق التبغ.",
+                        options: [
+                            "النيكوتين",
+                            "العناصر المشعة",
+                            "السكريات والبروتينات النباتية",
+                            "المعادن الثقيلة"
+                        ],
+                        ans: 2
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - اذكر احتياطات الأمن والسلامة",
+                        q: "1. حرق شريط من الماغنسيوم في الهواء.",
+                        answer: "1 - حرق الماغنسيوم : ارتداء نظارة واقية، وتجنب إطالة النظر للتوهج لأن ضوءه الشديد يحتوي على أشعة فوق بنفسجية تؤذي شبكية العين."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - اذكر احتياطات الأمن والسلامة",
+                        q: "2. إجراء تفاعل قطعة من الصوديوم مع الماء في المعمل.",
+                        answer: "2- تفاعل الصوديوم: استخدام قطعة صغيرة جداً وتجفيفها جيداً بورقة ترشيح، عدم إطفاء حرائقه بالماء، وتجهيز دلو رمل جاف للطوارئ."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - أكمل المعادلات الكيميائية ثم زنها",
+                        q: "1. {{CaCO_3(s) —(Δ)→ ........... + ...........↑}}",
+                        answer: "1- {{CaO(s) + CO_2(g)↑}}"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - أكمل المعادلات الكيميائية ثم زنها",
+                        q: "2. {{........... + H_2SO_4(aq) → Na_2SO_4(aq) + 2H_2O(l)}}",
+                        answer: "2- {{2NaOH(aq)}}"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - أكمل المعادلات الكيميائية ثم زنها",
+                        q: "3. {{2Al(s) + 6HCl(aq) —(dil.)→ ........... + ...........↑}}",
+                        answer: "3- {{2AlCl_3(aq) + 3H_2(g)↑}}"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "1. الأكسدة والاختزال عمليتان متلازمتان تحدثان في نفس الوقت.",
+                        answer: "1 - لأن عدد الإلكترونات المكتسبة في عملية الاختزال يساوي عدد الإلكترونات المفقودة في عملية الأكسدة."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "2. الورق الجاف يصل إلى درجة الاشتعال بسرعة، بينما الورق المبلل بالماء لا يحترق بسهولة.",
+                        answer: "2- لأن الماء يمتص الحرارة مما يؤخر وصول الورق المبلل إلى درجة الاشتعال الخاصة به."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "3. يتحول التدخين إلى عادة ضارة وإدمان يصعب التخلص منه.",
+                        answer: "3- لأن النيكوتين يصل للدماغ خلال ثوان ويحفز إفراز مواد تسبب شعوراً مؤقتاً زائفاً بالراحة سرعان ما يزول فيرغب المدخن في التكرار حتى يعتاد الدماغ عليه."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (أ) - قارن بين كل مما يأتي",
+                        q: "1. الفلزات واللافلزات من حيث: (سلوكها في التفاعلات الكيميائية كعوامل مؤكسدة أو مختزلة - مع التفسير).",
+                        answer: "1 - الفلزات: تعمل غالباً كعوامل مختزلة لأنها تميل لفقد الإلكترونات (تحدث لها أكسدة). | اللافلزات: تعمل غالباً كعوامل مؤكسدة لأنها تميل لاكتساب الإلكترونات (تحدث لها اختزال)."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (أ) - قارن بين كل مما يأتي",
+                        q: "2. الأكاسيد القاعدية والأكاسيد الحامضية من حيث: (التعريف - مثال لكل منهما).",
+                        answer: "2 - الأكاسيد القاعدية: أكاسيد فلزية يذوب بعضها في الماء مكوناً محاليل قلوية تزرق دوار الشمس (مثل {{MgO}}). | الأكاسيد الحامضية : أكاسيد لافلزية يذوب معظمها في الماء مكوناً أحماضاً تحمر دوار الشمس (مثل {{CO_2}})."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (ب) - أجب عن الأسئلة الآتية",
+                        q: "1. مادة {{(X)}} درجة اشتعالها {{45°C}}، ومادة {{(Y)}} درجة اشتعالها {{300°C}}، أيهما يشتعل أسرع عند التعرض لمصدر حراري؟ مع التفسير.",
+                        answer: "1 - المادة {{(X)}} تشتعل أسرع؛ لأنه كلما قلت درجة الاشتعال ازدادت قابلية المادة للاشتعال."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (ب) - أجب عن الأسئلة الآتية",
+                        q: "2. اذكر أربعة من الأضرار البيئية التي يسببها التدخين (سواء من الدخان المتصاعد أو أعقاب السجائر).",
+                        answer: "2- (1) تصاعد كميات هائلة من {{CO_2}} مما يزيد الاحتباس الحراري (2) تلوث الماء والتربة بأعقاب السجائر وتسرب المواد السامة منها للكائنات الحية."
+                    }
+                ]
+            },
+            {
+                title: "المستوى الخامس: نموذج اختبار ( 5 )",
+                tips: [
+                    "اللون الأزرق للهب موقد الغاز يدل على حدوث احتراق تام وكفاءة حرارية عالية.",
+                    "في التفاعلات الكيميائية: كسر الروابط في المتفاعلات وتكوين روابط جديدة في النواتج.",
+                    "نقص الأكسجين أثناء الاحتراق يؤدي دائماً لحدوث احتراق غير تام وتصاعد غاز CO السام والسناج."
+                ],
+                questions: [
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - اكتب المفهوم العلمي",
+                        q: "1. عملية كسر الروابط في جزيئات المواد المتفاعلة وتكوين روابط جديدة في جزيئات المواد الناتجة.",
+                        answer: "1- التفاعل الكيميائي."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - اكتب المفهوم العلمي",
+                        q: "2. مواد سريعة الاشتعال عند درجة حرارة الوسط المحيط بها مثل البنزين والكحول.",
+                        answer: "2- المواد الملتهبة"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - اكتب المفهوم العلمي",
+                        q: "3. تفاعلات محاليل الأملاح مع بعضها المصحوبة بتكوين مادة صلبة لا تذوب في الماء.",
+                        answer: "3- تفاعلات الترسيب."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (أ) - اكتب المفهوم العلمي",
+                        q: "4. ظاهرة ارتفاع درجة حرارة الأرض نتيجة زيادة نسبة بعض الغازات بالغلاف الجوي مثل غاز {{CO_2}}.",
+                        answer: "4- الاحتباس الحراري."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - اذكر وظيفة أو أهمية واحدة",
+                        q: "1. كلورات البوتاسيوم {{KClO_3}} في رأس عود الثقاب.",
+                        answer: "1- تعمل كعامل مؤكسد تنحل بالحرارة منتجة غاز الأكسجين الذي يساعد على اشتعال رأس عود الثقاب."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - اذكر وظيفة أو أهمية واحدة",
+                        q: "2. الفلاتر التي تركب على مداخن المصانع.",
+                        answer: "2 - تنقية الغازات المنبعثة قبل خروجها للهواء وتقليل التلوث."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الأول (ب) - اذكر وظيفة أو أهمية واحدة",
+                        q: "3. قطعة القطن الأبيض في تجربة الحصول على نواتج احتراق تبغ السيجارة.",
+                        answer: "3- احتجاز وترسيب نواتج احتراق تبغ السيجارة بين أليافها فيتغير لونها للداكن أو البني."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - حدد نوع التفاعل الكيميائي",
+                        q: "1. {{2HgO(s) —(Δ)→ 2Hg(l) + O_2(g)↑}}",
+                        answer: "1- انحلال حراري."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - حدد نوع التفاعل الكيميائي",
+                        q: "2. {{HCl(aq) + NaOH(aq) → NaCl(aq) + H_2O(l)}}",
+                        answer: "2- إحلال مزدوج (تفاعل تعادل)"
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (أ) - حدد نوع التفاعل الكيميائي",
+                        q: "3. {{Mg(s) + Br_2(l) → MgBr_2(s)}}",
+                        answer: "3- اتحاد مباشر (وأكسدة واختزال)."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "1. احتراق قش الأرز في الحقول يكون غالباً احتراقاً غير تام ومسبباً للسحابة السوداء.",
+                        answer: "1- بسبب تكدس أكوام القش مما يمنع وصول كميات مناسبة من الأكسجين خلالها فيحدث احتراق غير تام ينتج السناج و {{CO}} ."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "2. يسبب النيكوتين أضراراً بالغة على الجهاز الدوري (القلب والأوعية الدموية) والجهاز العصبي للمدخن.",
+                        answer: "2 - يسبب ضيق الأوعية الدموية وزيادة ضربات القلب وضغط الدم (تصلب الشرايين)، كما يسبب اضطرابات الرؤية والنوم والتوتر ويؤثر على التركيز."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثاني (ب) - علل لما يأتي",
+                        q: "3. تزداد الانبعاثات الضارة الملوثة للبيئة عند تشغيل محرك السيارة في الأماكن المغلقة.",
+                        answer: "3- بسبب نقص كمية الهواء (الأكسجين) التي تضخ إلى المحرك في الأماكن المغلقة فيحدث احتراق غير تام وتزداد الانبعاثات الضارة."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (أ) - في التفاعل الإلكتروني التالي",
+                        q: "{{2Na(s) + Cl_2(g) → 2NaCl(s)}}\n1. اكتب كلاً من: (نصف تفاعل الأكسدة) و (نصف تفاعل الاختزال).\n2. حدد أيهما يمثل العامل المؤكسد وأيهما يمثل العامل المختزل.",
+                        answer: "1 - نصف تفاعل الأكسدة: {{2Na → 2Na^+ + 2e^-}} | نصف تفاعل الاختزال: {{Cl_2 + 2e^- → 2Cl^-}} .\n2- العامل المختزل: ذرات الصوديوم {{Na}} | العامل المؤكسد : جزيء الكلور {{Cl_2}}."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (ب) - أجب عن الأسئلة الآتية",
+                        q: "1. تطبيق حياتي: كيف يمكنك رفع كفاءة تسخين موقد الغاز المنزلي وضمان حدوث احتراق تام لتوفير الغاز ومنع تكون السناج؟",
+                        answer: "1- عن طريق: (أ) تنظيف فتحات اللهب. (ب) ضبط فتحات دخول الهواء للحصول على لهب أزرق يعطي طاقة حرارية كبيرة."
+                    },
+                    {
+                        type: "essay",
+                        category: "السؤال الثالث (ب) - أجب عن الأسئلة الآتية",
+                        q: "2. وقاية: اذكر أربعاً من طرق الوقاية لحماية نفسك من الوقوع في فخ التدخين المباشر أو السلبي.",
+                        answer: "2- (1) اتخاذ قرار الرفض وقول \"لا\". (2) الابتعاد عن أصدقاء السوء. (3) تجنب أماكن التدخين. (4) ممارسة الرياضة والأنشطة المفيدة (أو طلب مساعدة الكبار)."
+                    }
+                ]
+            }
+        ];
+
+        // متغيرات حالة اللعبة
+        let playerName = "بطل العلوم";
+        let currentLevelIndex = 0;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let lives = 5;
+        let isAnswered = false;
+        const letters = ["أ", "ب", "ج", "د"];
+
+        function setTheme(theme) {
+            document.body.className = `theme-${theme}`;
+            document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(`btn-theme-${theme}`).classList.add("active");
+        }
+
+        function prepareLevel(levelIdx) {
+            const inputVal = document.getElementById("player-name-input").value.trim();
+            playerName = inputVal !== "" ? inputVal : "بطل العلوم";
+
+            currentLevelIndex = levelIdx;
+            const level = levelsData[levelIdx];
+            const randomTip = level.tips[Math.floor(Math.random() * level.tips.length)];
+
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("end-screen").style.display = "none";
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("ready-screen").classList.remove("hidden");
+
+            document.getElementById("ready-greeting").innerText = `أهلاً بك يا ${playerName}! 🚀`;
+            document.getElementById("ready-level-title").innerText = level.title;
+            document.getElementById("ready-level-info").innerHTML = `
+                عدد الأسئلة في هذا النموذج: <strong>${level.questions.length} سؤالاً</strong><br>
+                لديك <strong>5 قلوب ❤️</strong> للأسئلة الاختيارية، وزر <strong>تخطي السؤال ⏩</strong> متاح في أي وقت.
+            `;
+            document.getElementById("chemistry-tip-text").innerHTML = formatChem(randomTip);
+        }
+
+        function startActualQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            lives = 5;
+
+            document.getElementById("ready-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.remove("hidden");
+            document.getElementById("display-player-name").innerText = playerName;
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const level = levelsData[currentLevelIndex];
+            const qObj = level.questions[currentQuestionIndex];
+
+            updateStatusBar();
+            const progressPercent = (currentQuestionIndex / level.questions.length) * 100;
+            document.getElementById("progress-fill").style.width = `${progressPercent}%`;
+
+            document.getElementById("question-text").innerHTML = formatChem(qObj.q);
+
+            const optionsContainer = document.getElementById("options-container");
+            const essayContainer = document.getElementById("essay-container");
+            const typeBadge = document.getElementById("question-type-badge");
+
+            optionsContainer.innerHTML = "";
+            document.getElementById("explanation-box").style.display = "none";
+            document.getElementById("btn-next").style.display = "none";
+
+            if (qObj.type === "mcq") {
+                typeBadge.innerText = qObj.category || "اختر الإجابة الصحيحة";
+                optionsContainer.classList.remove("hidden");
+                essayContainer.classList.add("hidden");
+
+                qObj.options.forEach((opt, idx) => {
+                    const btn = document.createElement("button");
+                    btn.className = "option-btn";
+                    btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> <span>${formatChem(opt)}</span>`;
+                    btn.onclick = () => checkAnswer(idx, btn);
+                    optionsContainer.appendChild(btn);
+                });
+            } else {
+                typeBadge.innerText = `${qObj.category} (فكّر في الإجابة ثم اضغط لإظهار الإجابة)`;
+                optionsContainer.classList.add("hidden");
+                essayContainer.classList.remove("hidden");
+                document.getElementById("btn-reveal-answer").style.display = "inline-block";
+            }
+        }
+
+        function checkAnswer(selectedIdx, selectedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const level = levelsData[currentLevelIndex];
+            const qObj = level.questions[currentQuestionIndex];
+            const allBtns = document.querySelectorAll(".option-btn");
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIdx === qObj.ans) {
+                selectedBtn.classList.add("correct");
+                score += 10;
+                playSound('correct');
+                confetti({ particleCount: 30, spread: 50, origin: { y: 0.8 } });
+            } else {
+                selectedBtn.classList.add("wrong");
+                allBtns[qObj.ans].classList.add("correct");
+                lives--;
+                playSound('wrong');
+            }
+
+            updateStatusBar();
+
+            const expBox = document.getElementById("explanation-box");
+            expBox.innerHTML = `<strong>✅ الإجابة الصحيحة:</strong> (${letters[qObj.ans]}) ${formatChem(qObj.options[qObj.ans])}`;
+            expBox.style.display = "block";
+
+            if (lives <= 0) {
+                setTimeout(() => endGame('lives'), 1300);
+            } else {
+                document.getElementById("btn-next").style.display = "block";
+            }
+        }
+
+        function revealEssayAnswer() {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const level = levelsData[currentLevelIndex];
+            const qObj = level.questions[currentQuestionIndex];
+
+            score += 10;
+            playSound('correct');
+            updateStatusBar();
+
+            document.getElementById("btn-reveal-answer").style.display = "none";
+
+            const expBox = document.getElementById("explanation-box");
+            expBox.innerHTML = `<strong>📝 الإجابة النموذجية:</strong>\n${formatChem(qObj.answer)}`;
+            expBox.style.display = "block";
+
+            document.getElementById("btn-next").style.display = "block";
+        }
+
+        function skipQuestion() {
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            const level = levelsData[currentLevelIndex];
+            currentQuestionIndex++;
+            if (currentQuestionIndex < level.questions.length) {
+                loadQuestion();
+            } else {
+                endGame('completed');
+            }
+        }
+
+        function updateStatusBar() {
+            const level = levelsData[currentLevelIndex];
+            document.getElementById("q-counter").innerText = `${currentQuestionIndex + 1}/${level.questions.length}`;
+            document.getElementById("score-val").innerText = score;
+            document.getElementById("lives-val").innerText = `${lives}/5`;
+        }
+
+        function endGame(reason) {
+            playSound('win');
+            const level = levelsData[currentLevelIndex];
+            const maxScore = level.questions.length * 10;
+            const percentage = (score / maxScore) * 100;
+
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("end-screen").style.display = "block";
+
+            document.getElementById("cert-level-title").innerText = level.title;
+            document.getElementById("cert-student-name").innerText = `الطالب / ${playerName}`;
+            document.getElementById("final-score-val").innerText = `${score} / ${maxScore} نقطة`;
+
+            let msg = "";
+            if (reason === 'lives') {
+                msg = `❤️ انتهت محاولاتك الخمس يا ${playerName}! لكن مجهودك رائع، راجع الإجابات وحاول مرة أخرى لتصل للقمة 💪`;
+                document.getElementById("evaluation-text").style.color = "#f87171";
+            } else if (percentage >= 90) {
+                msg = `🌟 ألف مبروك يا ${playerName}! أداء أسطوري ومستوى عبقري في العلوم 🏆`;
+                document.getElementById("evaluation-text").style.color = "#10b981";
+                confetti({ particleCount: 150, spread: 100 });
+            } else if (percentage >= 70) {
+                msg = `👏 أحسنت يا ${playerName}! مستوى متميز جداً وقريب من الدرجة النهائية، استمر في التفوق!`;
+                document.getElementById("evaluation-text").style.color = "#38bdf8";
+                confetti({ particleCount: 70, spread: 70 });
+            } else {
+                msg = `💪 بداية موفقة يا ${playerName}! استمر في التدريب ومراجعة الأسئلة وستحقق أعلى الدرجات بإذن الله.`;
+                document.getElementById("evaluation-text").style.color = "#fbbf24";
+            }
+
+            document.getElementById("evaluation-text").innerHTML = msg;
+        }
+
+        function downloadResultImage() {
+            const card = document.getElementById("export-card");
+            html2canvas(card, { scale: 2.5 }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = `شهادة_${playerName}_${score}_نقطة.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+
+        function shareWhatsApp() {
+            const level = levelsData[currentLevelIndex];
+            const text = `أنا ${playerName} حققتُ ${score} نقطة في تحدي (${level.title}) - الصف الثالث الإعدادي! 🧪🏆`;
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareFacebook() {
+            const level = levelsData[currentLevelIndex];
+            const text = `أنهيتُ بنجاح تحدي (${level.title}) وحققتُ ${score} نقطة! 🚀\nالطالب: ${playerName}`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("تم نسخ نص النتيجة بنجاح! يمكنك الآن لصقها في منشور على فيسبوك.");
+            });
+        }
+
+        function goHome() {
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("ready-screen").classList.add("hidden");
+            document.getElementById("end-screen").style.display = "none";
+            document.getElementById("start-screen").classList.remove("hidden");
+        }
+
+        window.onload = () => {
+            setTheme('dark');
+            document.body.addEventListener('click', () => getAudioContext(), { once: true });
+        };
+    </script>
+</body>
+</html>
